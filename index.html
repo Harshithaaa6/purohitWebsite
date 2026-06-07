@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purohit Services | K. Sriramamurthy Sarma</title>
+
+<style>
+:root{
+  --bg:#f7f7fb;
+  --card:#ffffff;
+  --gold:#d4a017;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --accent:#e5e7eb;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* LANGUAGE TOGGLE */
+.lang{
+  position:fixed;
+  top:10px;
+  left:10px;
+  z-index:2000;
+}
+
+.lang button{
+  background:#fff;
+  border:1px solid #ddd;
+  padding:6px 10px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.lang button.active{
+  background:var(--gold);
+  color:white;
+  border:none;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:70px 20px;
+  background:linear-gradient(180deg,#ffffff,#f1f5f9);
+  border-bottom:1px solid #e5e7eb;
+}
+
+.hero h1{
+  color:var(--gold);
+  font-size:2.4rem;
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:8px;
+}
+
+/* HERO BUTTONS */
+.quick{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  max-width:420px;
+  margin:25px auto 0;
+  z-index:10;
+  position:relative;
+}
+
+.quick button{
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  transition:0.3s;
+}
+
+.quick button:hover{
+  background:var(--gold);
+  color:white;
+  transform:translateY(-2px);
+}
+
+/* SECTION */
+.section{
+  padding:50px 20px;
+}
+
+h2{
+  text-align:center;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+
+/* GRID */
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:15px;
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold);
+}
+
+.card h3{
+  color:var(--gold);
+}
+
+.card p{
+  color:var(--muted);
+  margin-top:6px;
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:10px;
+  padding:9px 10px;
+  border:none;
+  border-radius:8px;
+  background:var(--gold);
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+  width:100%;
+}
+
+/* FLOAT */
+.float{
+  position:fixed;
+  right:15px;
+  bottom:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.float a{
+  padding:12px;
+  border-radius:50%;
+  color:white;
+  text-decoration:none;
+}
+
+.w{background:#25D366;}
+.c{background:#3b82f6;}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#fff;
+  border-top:1px solid #e5e7eb;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE -->
+<div class="lang">
+  <button id="toggleBtn" onclick="toggleLang()">తెలుగు</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1 id="title">K. Sriramamurthy Sarma</h1>
+  <p id="subtitle">Vedic Purohit • 4 Vedas Expert • Kakinada</p>
+
+  <div class="quick">
+    <button onclick="go('rituals')">🕉 Rituals</button>
+    <button onclick="go('about')">📖 About</button>
+    <button onclick="go('contact')">📞 Contact</button>
+    <button onclick="wa('General Booking')">💬 Book</button>
+  </div>
+</div>
+
+<!-- RITUALS -->
+<div class="section" id="rituals">
+<h2>Rituals & Services</h2>
+<div class="container" id="ritualBox"></div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+<h2>About</h2>
+<p style="max-width:900px;margin:auto;text-align:center;color:var(--muted)">
+K. Sriramamurthy Sarma is a highly experienced Vedic priest from Madhavapatnam, Kakinada.
+He is proficient in all 4 Vedas and performs rituals from birth to death including astrology-based pujas, homams and temple ceremonies.
+</p>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+<h2>Contact</h2>
+<p style="text-align:center;color:var(--muted)">
+📍 Madhavapatnam, Kakinada, Andhra Pradesh <br>
+📞 9949859132
+</p>
+</div>
+
+<!-- FLOAT -->
+<div class="float">
+  <a class="w" href="https://wa.me/919949859132">💬</a>
+  <a class="c" href="tel:9949859132">📞</a>
+</div>
+
+<footer>
+🕉 Vedic Ritual Services | Kakinada | 9949859132
+</footer>
+
+<script>
+
+let lang="en";
+
+/* FIXED NAVIGATION */
+function go(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* WHATSAPP */
+function wa(name){
+  let msg=`Hi, I want to book ${name} ritual with K. Sriramamurthy Sarma`;
+  window.open(`https://wa.me/919949859132?text=${encodeURIComponent(msg)}`);
+}
+
+/* LANGUAGE */
+function toggleLang(){
+  lang = lang==="en"?"te":"en";
+
+  document.getElementById("toggleBtn").innerText =
+    lang==="en"?"తెలుగు":"English";
+
+  document.querySelectorAll(".desc").forEach(el=>{
+    el.innerText = el.dataset[lang];
+  });
+}
+
+/* 50+ RITUALS */
+const rituals = [
+"Ganapathi Homam","Navagraha Puja","Rudra Abhishekam","Gruha Pravesham","Satyanarayana Vratam",
+"Namakaranam","Seemantham","Upanayanam","Antyeshti","Mrityunjaya Homam",
+"Sudarsana Homam","Ayush Homam","Chandi Homam","Lakshmi Puja","Saraswati Puja",
+"Vastu Shanti","Kalyanotsavam","Rahu Ketu Puja","Shani Shanti","Dhanvantri Homam",
+"Kubera Puja","Durga Puja","Pitra Dosha Shanti","Annaprashan","Aksharabhyasam",
+"Wedding Ceremony","Engagement Puja","Bhumi Puja","Vehicle Puja","Business Opening Puja",
+"Graha Shanti","Navchandi Homam","Surya Puja","Shiva Kalyanam","Lakshmi Narayana Puja",
+"Kali Puja","Varalakshmi Vratham","Ekadashi Puja","Pradosha Puja","Maha Shivaratri Puja",
+"Sankata Hara Chaturthi","Deepa Puja","Chaturveda Parayanam","Sudarshana Chakra Homam","Karma Shanti Puja"
+];
+
+let box=document.getElementById("ritualBox");
+
+rituals.forEach(r=>{
+  let div=document.createElement("div");
+  div.className="card";
+
+  div.innerHTML=`
+    <h3>${r}</h3>
+    <p class="desc"
+      data-en="A sacred Vedic ritual performed for peace, prosperity, protection and spiritual growth."
+      data-te="శాంతి, సంపద, రక్షణ మరియు ఆధ్యాత్మిక అభివృద్ధి కోసం చేసే పవిత్ర వేద పూజ.">
+      A sacred Vedic ritual performed for peace, prosperity, protection and spiritual growth.
+    </p>
+    <button class="btn" onclick="wa('${r}')">Book</button>
+  `;
+
+  box.appendChild(div);
+});
+
+</script>
+
+</body>
+</html>
